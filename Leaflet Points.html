@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.css">
+	<script type="importmap">
+		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.js"}}
+	</script>
+	<style>
+		/*Creating a maximised map */
+		html, body{
+			height: 100%;
+			margin: 0;
+		}
+		.leaflet-container{
+			height: 100%;
+		}
+	</style>
+</head>
+<body>
+	<div id="map" style="height: 100%" class="leaflet-conatiner leaflet-touch leaflet-fade-anim leaflet-box-zoom leaflet-grab leaflet-touch-drag leaflet-touch-zoom"></div>
+	<script type="module">
+		import {LeafletMap, TileLayer,GeoJSON, Marker} from 'leaflet';
+		// the map code goes here
+        const map = new LeafletMap('map').setView([54.010311, -2.785525],19 );
+		new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			maxZoom: 19,
+			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+		}).addTo(map);
+        function onEachFeature(feature,layer){
+			if (feature.properties && feature.properties.Info) {
+				layer.bindPopup(feature.properties.Info);
+			}
+		}
+		const geojsonFeature ={
+			"type": "FeatureCollection",
+			"features": [
+				{   
+				"type": "Feature",
+				"properties": {
+					"Info": "Balrigg House",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7875384,
+					54.014854
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Balrigg Motors",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7831109,
+					54.0097488
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Barker House Farm",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7888658,
+					54.0038248
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Bigforth Barn",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.790168,
+					54.0120906
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Bolwand Annex",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.786271,
+					54.012356
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Bowland ASH House",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7862552,
+					54.0118656
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Bowland Main",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7855613,
+					54.0107023
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Bowland North",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7856454,
+					54.011464
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Bowland South; Bowland East; Slaidburn House",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7846311,
+					54.0099469
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Bowland Tower",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7846044,
+					54.010148
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Bowland Hall",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7865437,
+					54.012376
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Brandrigg Barn",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7892747,
+					54.0058689
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Centre For Ecology &Hydrology ",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7831694,
+					54.0133957
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Central Workshops",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7831425,
+					54.0101233
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Chaplaincy Centre",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7870453,
+					54.0112959
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Charles Carter Building",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7856489,
+					54.0073602
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "County Field",
+					"Power Usage": 40,
+					"show_on_map": true 
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.784308,
+					54.0134221
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "County John Creed",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7830147,
+					54.0120374
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "County Main",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7840717,
+					54.0127319
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "County South",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7843803,
+					54.0121186
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Energy Centre One",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7840645,
+					54.0101002
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Energy Centre Two",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7825721,
+					54.006998
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Engineering One",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7864192,
+					54.0084271
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Engineering Two",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7873845,
+					54.0084501
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Faraday Complex; Physics; Chemistry; cTAP",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7843803,
+					54.0109185
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "FHASS",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7845462,
+					54.0116884
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Furness College",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7854259,
+					54.0095213
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Furness Residences",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7839143,
+					54.0093891
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Fylde College",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7853729,
+					54.0087637
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Fylde Residences",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7830363,
+					54.0082483
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "George Fox",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7844155,
+					54.0074946
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Graduate College",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7873005,
+					54.0048162
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Great Hall Complex",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7852729,
+					54.0123007
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Grizedale College",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7851911,
+					54.007017
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Grizedale Residences",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7863522,
+					54.0068728
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Hazelrigg Weather Station",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7775548,
+					54.0137478
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Health Innovation One",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7917479,
+					54.0157023
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Infolab21",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7846632,
+					54.0055168
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Isolab",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7829018,
+					54.0107879
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Lancaster House Hotel",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7881945,
+					54.0064684
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "LICA",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.785742,
+					54.0132296
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "LEC 1&2",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7859168,
+					54.0093173
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "LEC 3",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7881102,
+					54.0090232
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "LEC Remote Workshops",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7875503,
+					54.0092658
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "LENS",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7840269,
+					54.0063334
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "<a href='https://www.lancaster.ac.uk/library/'>Lancaster University Library</a>",
+					"Power Usage": 40,
+					"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7863164,
+					54.0098935
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Life Sciences & Environment Laboratories",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7863527,
+					54.0094834
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Lonsdale College",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7895504,
+					54.004987
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Management School",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7865072,
+					54.0079257
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Medical Centre",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7889434,
+					54.0082425
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Music",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7854507,
+					54.0127228
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Pendle College",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7852571,
+					54.0062127
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "POE Building; Security Lodge",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7874486,
+					54.0106958
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Pre-School Centre",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7889277,
+					54.0094853
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "PSC",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.784407,
+					54.0085909
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "SAT",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7852349,
+					54.0081575
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Sports Centre",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.79215,
+					54.0127669
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Croft",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7870862,
+					54.0154138
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "RoundHouse",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7845883,
+					54.0126451
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Ruskin",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7879877,
+					54.009978
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "University House",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7867405,
+					54.0104494
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Welcome Centre",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7852205,
+					54.0110603
+					]
+				}
+				},
+				{
+				"type": "Feature",
+				"properties": {
+					"Info": "Whewell ",
+				"Power Usage": 40,
+				"show_on_map": true
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+					-2.7837627,
+					54.0080807
+					]
+				}
+				}
+			]
+			}
+new GeoJSON(geojsonFeature, {
+    filter(feature) {
+        return feature.properties.show_on_map;
+    },
+    onEachFeature
+}).addTo(map);
+	</script>
+</body>
+</html>
