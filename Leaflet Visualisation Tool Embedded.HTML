@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.css">
+	<script type="importmap">
+		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.js"}}
+	</script>
+	<style>
+		/*Creating a map with sizing*/
+		html, body{
+			height: 600px;
+			/*width: 600px;*/
+			margin: 0;
+		}
+		.leaflet-container{
+			height: 600px;
+		}
+	</style>
+</head>
+<body>
+	<div id="map" style="height: 100%" class="leaflet-container leaflet-touch leaflet-fade-anim leaflet-box-zoom leaflet-grab leaflet-touch-drag leaflet-touch-zoom"></div>
+	<script type="module" src=".\Map Display.js"></script>
+</body>
+</html>
