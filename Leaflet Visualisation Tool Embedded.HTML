@@ -8,19 +8,37 @@
 		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.4/dist/leaflet.js"}}
 	</script>
 	<style>
-		/*Creating a map with sizing*/
 		html, body{
-			height: 600px;
-			/*width: 600px;*/
+			height: 100%;
 			margin: 0;
 		}
+		h2,h3 {
+        text-align: center;
+		}
+		/*Creating a map with sizing*/
 		.leaflet-container{
-			height: 600px;
+			height: 500px;
+			width: 80%;
+			margin: 0 auto;
 		}
 	</style>
 </head>
 <body>
-	<div id="map" style="height: 100%" class="leaflet-container leaflet-touch leaflet-fade-anim leaflet-box-zoom leaflet-grab leaflet-touch-drag leaflet-touch-zoom"></div>
+	<!--Map display section using leaflet-->
+	<h2>Interactive Campus Map</h2>
+	<!--Creating a div for the map in the page-->
+	<div id="map" class="leaflet-container leaflet-touch leaflet-fade-anim leaflet-box-zoom leaflet-grab leaflet-touch-drag leaflet-touch-zoom"></div>
+	<!--Importing the script for the map-->
 	<script type="module" src=".\Map Display.js"></script>
+	<!--Graphing section using chart.js-->
+	<h3>Information</h3>
+	<p> Charts are difficult eh</p>
+	<!--Creating a camvases for the map to be on-->
+    <canvas id="year-chart"></canvas>
+	<canvas id="day-chart"></canvas>
+	<!--Implementing chart.js into the html file-->
+    <script src=https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js></script>
+	<!--Chart file-->
+    <script type="module" src="./Info Display.js"></script>
 </body>
 </html>

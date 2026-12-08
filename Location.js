@@ -6,6 +6,46 @@ export const geojsonFeature ={
 				"properties": {
 					"Info": "<a href='https://www.lancaster.ac.uk/library/'>Lancaster University Library</a>",
 					"Power Usage": 100,
+					"Time Series Power Year":{ 
+						"January":200,
+						"Febuary":230,
+						"March":200,
+						"April":250,
+						"May":260,
+						"June":290,
+						"July":320,
+						"August":300,
+						"Septemeber":330,
+						"October":300,
+						"November":260,
+						"Decemeber":340
+					},
+					"Time Series Power Day":{
+						"1":2,
+						"2":1,
+						"3":1,
+						"4":1,
+						"5":1,
+						"6":2,
+						"7":3,
+						"8":3,
+						"9":4,
+						"10":5,
+						"11":12,
+						"12":13,
+						"13":12,
+						"14":11,
+						"15":8,
+						"16":7,
+						"17":8,
+						"18":9,
+						"19":11,
+						"20":9,
+						"21":6,
+						"22":5,
+						"23":3,
+						"24":2,
+					},
 					"show_on_map": true,
 					"Catagory": ""
 				},
@@ -993,4 +1033,10 @@ export const geojsonFeature ={
 			]
 			}
 
-/*export const geojsonFeature = fs.readFileSync("./Location.json", "utf8");*/
+/*fetch('./Location.GeoJSON', { 
+	method: 'GET'
+})
+.then(function(response) { return response.GeoJSON(); })
+.then(function(GeoJSON) {
+  // use the json
+});*/
