@@ -27,7 +27,7 @@ export function updateYear(properties) {
 }
 
 const dayChart = new Chart(document.getElementById('day-chart'), {
-    type: 'line',
+    type: 'bar',
     data: {
         labels: ['Average Daily Building Data Usage'],
         datasets: [{
